@@ -1,0 +1,9 @@
+flowchart TD
+    A[Booking ID and phone] --> B[lookup_appointment]
+    B --> C[Ask reason]
+    C -->|Timing reason| D[Offer reschedule]
+    D -->|Yes| E[Reschedule Agent]
+    D -->|No| F[Final confirmation]
+    C -->|Other reason| F
+    F --> G[cancel_appointment]
+    G --> H[Slot released]

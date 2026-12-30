@@ -1,0 +1,13 @@
+flowchart TD
+    Patient --> Root[Root Agent]
+    Root --> Booking[Booking Agent]
+    Root --> Cancel[Cancellation Agent]
+    Root --> Reschedule[Reschedule Agent]
+    Root --> FAQ[FAQ Agent]
+    Root --> Support[Support Agent]
+    Booking --> API[FastAPI on Cloud Run]
+    Cancel --> API
+    Reschedule --> API
+    Support --> API
+    FAQ --> KB[Hospital Knowledge Tool]
+    API --> BQ[(BigQuery)]

@@ -1,0 +1,9 @@
+flowchart TD
+    A[Doctor, specialization or symptom] --> B[Preferred date and time]
+    B --> C[check_slots via backend]
+    C -->|Available| D[Name and phone]
+    C -->|Occupied| E[Nearest alternatives]
+    E --> D
+    D --> F[Summary]
+    F -->|Patient confirms| G[book_appointment]
+    G --> H[Booking ID MEDxxxxx]
